@@ -19,8 +19,8 @@ public class MecanumDrive {
     // Names must match the active robot configuration exactly
     // ("2026-2027 Java Bot Config"). The Blocks code uses the older
     // "2026-2027 Gobilda Mecanum Starter Bot" config, which has different names.
-    // "WHEEL" is in each name so they aren't confused with the odometry pods,
-    // which also have positional names like "Back Left Odometry Pod".
+    // "WHEEL" is in each name so they aren't confused with the odometry pods
+    // (named lf and rr; see docs/robot-hardware.md).
     private static final String FRONT_LEFT_WHEEL_NAME = "Front Left Wheel";
     private static final String FRONT_RIGHT_WHEEL_NAME = "Front Right Wheel";
     private static final String BACK_LEFT_WHEEL_NAME = "Back Left Wheel";

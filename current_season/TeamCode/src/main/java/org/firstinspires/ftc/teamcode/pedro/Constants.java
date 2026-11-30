@@ -56,8 +56,8 @@ public class Constants {
     // Two odometry pods + the Control Hub's IMU (Pedro's "Two Wheel" localizer).
     // The x pod measures forward/back; the y pod measures strafing.
     public static TwoWheelConfig localizerConfig = new TwoWheelConfig(c -> {
-        c.xPodName.set("Back Left Odometry Pod");   // forward-facing, Control Hub encoder port 3
-        c.yPodName.set("Back Right Odometry Pod");  // sideways, Expansion Hub encoder port 3
+        c.xPodName.set("lf");   // back-left pod, forward-facing, Control Hub encoder port 3
+        c.yPodName.set("rr");   // back-right pod, sideways, Expansion Hub encoder port 3
         c.imuName.set("imu");
         // The Control Hub is mounted on its side: REV logo facing LEFT, USB ports facing UP.
         c.imu.set(new RevHubIMU(new RevHubOrientationOnRobot(
@@ -69,10 +69,12 @@ public class Constants {
         // matches goBILDA's 4-Bar odometry pods (spec: about 505).
         c.forwardTicksToInches.set(0.001977436636992014);
         c.strafeTicksToInches.set(0.002003292244660016);
-        // Where each pod is, in inches from the robot's center of rotation:
-        // the forward pod is 6.2 in to the LEFT, the sideways pod 6.9 in BEHIND.
-        c.xPodOffset.set(6.222045492441513);
-        c.yPodOffset.set(-6.879513718753594);
+        // Where each pod is, in inches from the robot's center of rotation, re-measured
+        // by "Two Wheel" on 2026-11-29: the forward pod is 5.8 in to the LEFT, the
+        // sideways pod 7.2 in BEHIND. (The spin must be 180 degrees COUNTERCLOCKWISE,
+        // in place; spinning clockwise flips both signs.)
+        c.xPodOffset.set(5.762851811300261);
+        c.yPodOffset.set(-7.24905377502411);
         // Both FORWARD in Pedro's coordinates, where +y points LEFT. (OdometryPodTest
         // saw the sideways pod count down moving right; that's the same thing.)
         c.xPodDirection.set(Encoder.FORWARD);

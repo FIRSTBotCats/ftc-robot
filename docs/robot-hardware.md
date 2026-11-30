@@ -45,8 +45,8 @@ device" error.
 
 | Hub | Motor/encoder port 0 | Port 1 | Port 2 | Port 3 |
 |---|---|---|---|---|
-| Control Hub | Front Left Wheel | Back Left Wheel | Launcher Motor | Back Left Odometry Pod |
-| Expansion Hub 2 | Front Right Wheel | Back Right Wheel | Intake Motor | Back Right Odometry Pod |
+| Control Hub | Front Left Wheel | Back Left Wheel | Launcher Motor | lf (back-left odometry pod) |
+| Expansion Hub 2 | Front Right Wheel | Back Right Wheel | Intake Motor | rr (back-right odometry pod) |
 
 Other devices:
 
@@ -67,9 +67,13 @@ Two goBILDA **4-Bar** odometry pods near the back wheels (about 505 encoder coun
 
 | Pod | Plugged into | Faces | Count direction |
 |---|---|---|---|
-| Back Left Odometry Pod | Control Hub **encoder** port 3 | Forward (measures forward/back) | Goes **up** driving forward |
-| Back Right Odometry Pod | Expansion Hub **encoder** port 3 | Sideways (measures strafing) | Goes **down** strafing right (= **up** strafing left, which Pedro treats as FORWARD) |
+| `lf` (back left) | Control Hub **encoder** port 3 | Forward (measures forward/back) | Goes **up** driving forward |
+| `rr` (back right) | Expansion Hub **encoder** port 3 | Sideways (measures strafing) | Goes **down** strafing right (= **up** strafing left, which Pedro treats as FORWARD) |
 
+- The pods are named `lf` and `rr` because those are the names Pedro Pathing's
+  AutoTune fills in by default. They are **not** positions: `lf` is the
+  back-left pod. (Until 2026-11-29 they were "Back Left Odometry Pod" and
+  "Back Right Odometry Pod".)
 - The pods use **motor encoder ports**, not the digital, analog or I2C ports.
   The code reads them as if they were motors: `hardwareMap.get(DcMotor.class, ...)`
   then `getCurrentPosition()`. Never set power on them; a real motor could be

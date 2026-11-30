@@ -41,8 +41,8 @@ import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
 public class OdometryPodTest extends LinearOpMode {
 
     // Names must match "2026-2027 Java Bot Config".
-    private static final String LEFT_POD_NAME = "Back Left Odometry Pod";    // forward-facing, Control Hub port 3
-    private static final String RIGHT_POD_NAME = "Back Right Odometry Pod";  // sideways, Expansion Hub port 3
+    private static final String LEFT_POD_NAME = "lf";    // back-left pod, forward-facing, Control Hub port 3
+    private static final String RIGHT_POD_NAME = "rr";   // back-right pod, sideways, Expansion Hub port 3
     private static final String IMU_NAME = "imu";
 
     // How the Control Hub is mounted on the robot. The IMU is built INTO the
