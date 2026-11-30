@@ -64,11 +64,11 @@ public class Constants {
                 RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
                 RevHubOrientationOnRobot.UsbFacingDirection.UP)));
 
-        // Measured by AutoTune's "Two Wheel" procedure on 2026-11-20.
-        // Inches per encoder count. About 506 and 499 counts per inch, which
-        // matches goBILDA's 4-Bar odometry pods (spec: about 505).
+        // Measured by AutoTune's "Two Wheel" procedure: forward on 2026-11-20,
+        // strafe on 2026-11-29. Inches per encoder count. About 506 counts per
+        // inch for both, which matches goBILDA's 4-Bar odometry pods (spec: about 505).
         c.forwardTicksToInches.set(0.001977436636992014);
-        c.strafeTicksToInches.set(0.002003292244660016);
+        c.strafeTicksToInches.set(0.0019774695932648456);
         // Where each pod is, in inches from the robot's center of rotation, re-measured
         // by "Two Wheel" on 2026-11-29: the forward pod is 5.8 in to the LEFT, the
         // sideways pod 7.2 in BEHIND. (The spin must be 180 degrees COUNTERCLOCKWISE,
