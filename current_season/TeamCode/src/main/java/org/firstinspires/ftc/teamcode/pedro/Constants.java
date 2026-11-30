@@ -69,11 +69,12 @@ public class Constants {
         // inch for both, which matches goBILDA's 4-Bar odometry pods (spec: about 505).
         c.forwardTicksToInches.set(0.001977436636992014);
         c.strafeTicksToInches.set(0.0019774695932648456);
-        // Where each pod is, in inches from the robot's center of rotation, re-measured
-        // by "Two Wheel" on 2026-11-29: the forward pod is 5.8 in to the LEFT, the
-        // sideways pod 7.2 in BEHIND. (The spin must be 180 degrees COUNTERCLOCKWISE,
-        // in place; spinning clockwise flips both signs.)
-        c.xPodOffset.set(5.762851811300261);
+        // Where each pod is, in inches from the robot's center of rotation:
+        // the forward pod is 6.2 in to the LEFT (measured by hand on 2026-11-29, same
+        // as AutoTune on 2026-11-20), the sideways pod 7.2 in BEHIND ("Two Wheel" on
+        // 2026-11-29). (The spin must be 180 degrees COUNTERCLOCKWISE, in place;
+        // spinning clockwise flips both signs.)
+        c.xPodOffset.set(6.2);
         c.yPodOffset.set(-7.24905377502411);
         // Both FORWARD in Pedro's coordinates, where +y points LEFT. (OdometryPodTest
         // saw the sideways pod count down moving right; that's the same thing.)
@@ -98,7 +99,8 @@ public class Constants {
         c.coast.set(Controller.proportionalFeedforward(0.016146675606776392));
         c.brake.set(Controller.proportionalFeedforward(0.013724674265759932));
 
-        c.headingFeedback.set(Controller.proportional(15.079750331045846));
+        // Lowered by hand on 2026-11-29 to reduce jitter (AutoTune measured 15.08).
+        c.headingFeedback.set(Controller.proportional(4.0));
         c.headingBrakeCoefficients.set(Vector2D.cartesian(0.04855179866887211, 0.0033453057787554367));
 
         c.linearBrakeCoefficients.set(Matrix.diag(0.06548313375859173, 0.059461349772056755));
