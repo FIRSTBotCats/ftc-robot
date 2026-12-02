@@ -30,8 +30,9 @@ import java.util.List;
  *     together are reported as ONE detection, which is steadier than one tag.
  *   TeleOp: a driver-controlled OpMode (robot program).
  *
- * Needs a robot configuration with a webcam named "Webcam 1" (for example
- * "2026 Webcam Test" on the second Control Hub). It uses no motors, so it is
+ * Needs a robot configuration with a webcam named "Logitech Cam": either
+ * "2026-2027 Java Bot Config" on the robot, or "2026 Webcam Test" on the
+ * second Control Hub (see docs/robot-hardware.md). It uses no motors, so it is
  * safe to run with the robot on the bench.
  *
  * How to test:
@@ -46,7 +47,7 @@ import java.util.List;
 public class AprilTagTest extends LinearOpMode {
 
     // Must match the webcam's name in the robot configuration.
-    private static final String WEBCAM_NAME = "Webcam 1";
+    private static final String WEBCAM_NAME = "Logitech Cam";
 
     private VisionPortal visionPortal;
     private AprilTagProcessor aprilTag;
