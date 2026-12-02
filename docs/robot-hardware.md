@@ -29,8 +29,8 @@ Keep this up to date when the wiring or robot configuration changes.
 
 ## Robot configurations
 
-There are two configurations on the Control Hub. Pick the active one on the
-Driver Station (**Configure Robot**). The active config's name is shown at the
+There are two configurations on the robot's Control Hub. Pick the active one
+on the Driver Station (**Configure Robot**). The active config's name is shown at the
 top of the Driver Station's main screen.
 
 | Config | Used by | Wheel names | Launcher name |
@@ -60,6 +60,37 @@ The **Control Hub is mounted on its side**: the REV logo faces the robot's
 **left** and the USB ports face **up**. Code that uses the IMU must be told
 this (see `LOGO_DIRECTION` / `USB_DIRECTION` in `OdometryPodTest.java`), or
 the heading will be wrong.
+
+## Second Control Hub (for prototyping)
+
+We have a second Control Hub, not mounted on the robot, for trying out new code
+on the bench (first job: AprilTag recognition with a webcam). An **AprilTag** is
+a square black-and-white marker, like a simple QR code, placed at known spots
+on the field so the robot can work out where it is.
+
+| | Robot's Control Hub | Second Control Hub |
+|---|---|---|
+| WiFi network name | `30521-RC` | `30521-B-RC` (5 GHz) |
+| ADB serial number | `f9c3da48d1816f2b` | `38c419bda427e02e` |
+| Robot configuration | `2026-2027 Java Bot Config` | `2026 Webcam Test` |
+
+**ADB** (Android Debug Bridge) is the tool that talks to a Control Hub over the
+USB-C cable (see [robot-networking.md](robot-networking.md)). `adb devices`
+lists the serial number, which is the easiest way to tell the two hubs apart
+when one is plugged in.
+
+As of 2026-12-01 the second hub runs Control Hub OS 1.1.6, Robot Controller app
+12.0 and hub firmware 1.8.2, the latest versions at the time. Its built-in IMU
+is the same BHI260AP chip as the robot's.
+
+### 2026 Webcam Test
+
+- **USB:** `Logitech Cam` webcam, in the hub's black **USB 2.0** port. The blue
+  USB 3.0 port gives off radio noise that can interfere with the hub's WiFi.
+- Nothing else yet: no motors, servos or sensors.
+
+The webcam has the same name as on the robot, so webcam code tested here runs
+on the robot unchanged.
 
 ## Odometry pods (installed 2026-11-19)
 
