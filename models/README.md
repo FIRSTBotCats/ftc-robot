@@ -1,5 +1,12 @@
 # Useful 3D-Printable Models
 
+## Team-designed models
+
+- **Flower intake ramp** ([`intake_ramp/`](intake_ramp/)): printed ramp, leg collars and diverters for the rotating extension arm. Three pieces sized for the Bambu A1 mini.
+- **Driver Hub case** ([`driver_hub_case/`](driver_hub_case/)): drop-resistant TPU (flexible filament) case for the REV Driver Hub.
+
+## Public models
+
 A running list of publicly available 3D models that may be useful for the
 BotCats robot and pit. All links are to public model-sharing sites
 (MakerWorld, Printables, Thingiverse).
