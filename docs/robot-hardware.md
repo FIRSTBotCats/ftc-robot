@@ -71,13 +71,14 @@ on the field so the robot can work out where it is.
 | | Robot's Control Hub | Second Control Hub |
 |---|---|---|
 | WiFi network name | `30521-RC` | `30521-B-RC` (5 GHz) |
-| ADB serial number | `f9c3da48d1816f2b` | `38c419bda427e02e` |
+| ADB serial number | `18dd078f4f4ad07d` (seen 2026-12-09)<br>`f9c3da48d1816f2b` (seen 2026-08-30) | `38c419bda427e02e` |
 | Robot configuration | `2026-2027 Java Bot Config` | `2026 Webcam Test` |
 
 **ADB** (Android Debug Bridge) is the tool that talks to a Control Hub over the
 USB-C cable (see [robot-networking.md](robot-networking.md)). `adb devices`
 lists the serial number, which is the easiest way to tell the two hubs apart
-when one is plugged in.
+when one is plugged in. The robot's hub has shown up under two different serial
+numbers, so both are listed; either one means it's the robot's hub.
 
 As of 2026-12-01 the second hub runs Control Hub OS 1.1.6, Robot Controller app
 12.0 and hub firmware 1.8.2, the latest versions at the time. Its built-in IMU
