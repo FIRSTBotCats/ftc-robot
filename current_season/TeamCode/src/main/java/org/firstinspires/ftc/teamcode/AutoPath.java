@@ -25,13 +25,12 @@ public class AutoPath extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(55.3186, 7.8864, 90);
-    private final Pose path1 = poseFactory.of(55.3186, 34.4101, 90);
-    private final Pose point2 = poseFactory.of(30.771, 34.5227, 90);
-    private final Pose point3 = poseFactory.of(31.0927, 46.776, 88.4963);
-    private final Pose point4 = poseFactory.of(13.1606, 46.7949, 179.9397);
-    private final Pose point5 = poseFactory.of(12.8941, 95.8722, 180);
-    private final Pose point6 = poseFactory.of(5.451, 95.6807, 180);
+    private final Pose start = poseFactory.of(59, 11, 90);
+    private final Pose point1 = poseFactory.of(59.0306, 17.6398, 89.736);
+    private final Pose point2 = poseFactory.of(58.584, 34.1989, -88.4552);
+    private final Pose point3 = poseFactory.of(22.7277, 34.2884, -0.143);
+    private final Pose point4 = poseFactory.of(21.8526, 99.2328, -89.228);
+    private final Pose point5 = poseFactory.of(5.8825, 99.134, 0.3546);
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -40,8 +39,7 @@ public class AutoPath extends LinearOpMode {
             follow(follower, path2()),
             follow(follower, path3()),
             follow(follower, path4()),
-            follow(follower, path5()),
-            follow(follower, path6())
+            follow(follower, path5())
         );
     }
 
@@ -73,26 +71,22 @@ public class AutoPath extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.line(start, path1).tangent();
+        return Paths.line(start, point1).tangent();
     }
 
     public Path path2() {
-        return Paths.line(path1, point2).constant(point2);
+        return Paths.line(point1, point2).reverseTangent();
     }
 
     public Path path3() {
-        return Paths.line(point2, point3).tangent();
+        return Paths.line(point2, point3).reverseTangent();
     }
 
     public Path path4() {
-        return Paths.line(point3, point4).tangent();
+        return Paths.line(point3, point4).reverseTangent();
     }
 
     public Path path5() {
-        return Paths.line(point4, point5).constant(point5);
-    }
-
-    public Path path6() {
-        return Paths.line(point5, point6).constant(point6);
+        return Paths.line(point4, point5).reverseTangent();
     }
 }
