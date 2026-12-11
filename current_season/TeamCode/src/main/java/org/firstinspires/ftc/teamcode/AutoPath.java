@@ -11,17 +11,27 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.Feeder;
+import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 
 @Autonomous(name = "AutoPath", group = "Autonomous")
 public class AutoPath extends LinearOpMode {
 
+    // Shoot once the flywheel reaches 95% of its target speed (encoder ticks per second).
+    private static final double LAUNCHER_READY_VELOCITY = 0.95 * Launcher.SHOOTING_VELOCITY;
+    // Don't wait longer than this for the flywheel, so a slow spin-up can't stall the auto.
+    private static final double SPIN_UP_TIMEOUT_MS = 2000;
+
     private Follower follower;
+    private Launcher launcher;
+    private Feeder feeder;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -36,10 +46,24 @@ public class AutoPath extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
             follow(follower, path1()),
+            shoot(),  // shoot the preloaded game piece before driving away
             follow(follower, path2()),
             follow(follower, path3()),
             follow(follower, path4()),
             follow(follower, path5())
+        );
+    }
+
+    // Wait until the flywheel is close to shooting speed (but no longer than
+    // SPIN_UP_TIMEOUT_MS), push one game piece into it, then wait for the feeder
+    // to finish before the robot drives on.
+    private Command shoot() {
+        return sequential(
+            race(
+                waitUntil(() -> launcher.getVelocity() >= LAUNCHER_READY_VELOCITY),
+                waitMs(SPIN_UP_TIMEOUT_MS)),
+            instant(feeder::feed),
+            waitUntil(() -> !feeder.isFeeding())
         );
     }
 
@@ -50,12 +74,19 @@ public class AutoPath extends LinearOpMode {
         follower.setPose(start);
         follower.update();
 
+        launcher = new Launcher(hardwareMap);
+        feeder = new Feeder(hardwareMap);
+        feeder.rest();
+
         waitForStart();
+        // Start the flywheel now so it's at speed by the end of path 1 (about 6.6 in).
+        launcher.spinUp();
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
             follower.update();
             Scheduler.execute();
+            feeder.update();  // returns the feeder servo to rest after each push
 
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
