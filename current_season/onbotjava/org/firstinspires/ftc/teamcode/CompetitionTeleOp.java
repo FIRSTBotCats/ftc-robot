@@ -23,6 +23,7 @@ import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
  *   Right trigger    launcher: stop / spin, alternating
  *   A                launcher: stop / full reverse, alternating
  *   B                feed one game piece into the launcher
+ *   X                alternate right arm positions (0.60 and 0.95)
  *   Left trigger     intake: run / stop, alternating
  *   Left bumper      intake: eject / stop, alternating
  *
@@ -116,7 +117,10 @@ public class CompetitionTeleOp extends LinearOpMode {
             }
             feeder.update();
 
-            // ---- Intake ----
+            // ---- Intake and arm ----
+            if (gamepad1.xWasPressed()) {
+                intake.toggleArm();
+            }
             if (gamepad1.leftTriggerWasPressed()) {
                 intakeButtonOn = !intakeButtonOn;
                 if (intakeButtonOn) {

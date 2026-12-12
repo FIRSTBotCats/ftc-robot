@@ -14,7 +14,7 @@ onbotjava/org/firstinspires/ftc/teamcode/
     ├── MecanumDrive.java      the four drive wheels
     ├── Launcher.java          the flywheel ("Launcher Motor")
     ├── Feeder.java            the "Middle Stage" servo that feeds the launcher
-    └── Intake.java            intake motor + two intake servos
+    └── Intake.java            intake motor and X-button right arm control
 ```
 
 **Subsystems** each own one mechanism. A subsystem:
