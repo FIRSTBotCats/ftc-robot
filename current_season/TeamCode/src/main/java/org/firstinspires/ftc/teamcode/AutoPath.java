@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Feeder;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 
-@Autonomous(name = "AutoPath", group = "Autonomous")
+@Autonomous(name = "Shoot&Park AutoPath", group = "Autonomous")
 public class AutoPath extends LinearOpMode {
 
     // Shoot once the flywheel reaches 95% of its target speed (encoder ticks per second).
