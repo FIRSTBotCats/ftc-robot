@@ -6,7 +6,6 @@ import com.pedropathing.controllers.Controller;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Matrix;
 import com.pedropathing.math.Vector2D;
-import com.pedropathing.revhub.drivetrains.Mecanum;
 import com.pedropathing.revhub.drivetrains.MecanumConfig;
 import com.pedropathing.revhub.localizers.Encoder;
 import com.pedropathing.revhub.localizers.RevHubIMU;
@@ -120,7 +119,7 @@ public class Constants {
     public static Follower create(HardwareMap hardwareMap) {
         return new Follower(
                 new TwoWheelLocalizer(hardwareMap, localizerConfig),
-                new Mecanum(hardwareMap, drivetrainConfig),
+                new SmoothStartMecanum(hardwareMap, drivetrainConfig),
                 new Foresight(foresightConfig));
     }
 }
