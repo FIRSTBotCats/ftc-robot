@@ -51,9 +51,10 @@ device" error.
 Other devices:
 
 - **Control Hub servo:** 1 = Middle Stage (feeder)
-- **Expansion Hub servo:** Set port 0 to **Servo** (position control) with the
-  name `Right Intake Servo` in the Java Bot Config before running this code.
-  Gamepad 1 X alternates between 0.60 and 0.95. The intake motor runs independently.
+- **Expansion Hub servo:** port 0 = `Right Arm Servo`, a regular **Servo**
+  (position control) for the loader arm (`subsystems/LoaderArm.java`). Gamepad 1 X
+  alternates it between 0.60 and 0.95. It used to be "Right Intake Servo"
+  (continuous rotation); it was renamed because it isn't part of the intake.
 - **Control Hub I2C bus 0:** `imu`, the Control Hub's built-in IMU (BHI260AP chip)
 - **Control Hub I2C bus 1:** `Range Sensor` (Modern Robotics, or "MR", Range Sensor)
 - **USB:** `Logitech Cam` webcam

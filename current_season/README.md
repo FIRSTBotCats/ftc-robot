@@ -34,7 +34,8 @@ current_season/
 │   │   ├── MecanumDrive.java      the four drive wheels
 │   │   ├── Launcher.java          the flywheel ("Launcher Motor")
 │   │   ├── Feeder.java            the "Middle Stage" servo that feeds the launcher
-│   │   └── Intake.java            intake motor and X-button right arm control
+│   │   ├── Intake.java            the intake motor
+│   │   └── LoaderArm.java         the loader arm servo (gamepad X)
 │   └── pedro/                     Pedro Pathing setup
 │       ├── Constants.java         our robot's measurements, from AutoTune
 │       ├── Tuning.java            which AutoTune procedures appear, and in what order

@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.subsystems.Feeder;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
+import org.firstinspires.ftc.teamcode.subsystems.LoaderArm;
 import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
 
 /**
@@ -23,7 +24,7 @@ import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
  *   Right trigger    launcher: stop / spin, alternating
  *   A                launcher: stop / full reverse, alternating
  *   B                feed one game piece into the launcher
- *   X                alternate right arm positions (0.60 and 0.95)
+ *   X                loader arm: alternate positions (0.60 and 0.95)
  *   Left trigger     intake: run / stop, alternating
  *   Left bumper      intake: eject / stop, alternating
  *
@@ -47,6 +48,7 @@ public class CompetitionTeleOp extends LinearOpMode {
         Launcher launcher = new Launcher(hardwareMap);
         Intake intake = new Intake(hardwareMap);
         Feeder feeder = new Feeder(hardwareMap);
+        LoaderArm loaderArm = new LoaderArm(hardwareMap);
 
         // Each toggle button's own memory. These match the Blocks variables
         // named in the comments, including their starting values.
@@ -117,10 +119,12 @@ public class CompetitionTeleOp extends LinearOpMode {
             }
             feeder.update();
 
-            // ---- Intake and arm ----
+            // ---- Loader arm ----
             if (gamepad1.xWasPressed()) {
-                intake.toggleArm();
+                loaderArm.toggle();
             }
+
+            // ---- Intake ----
             if (gamepad1.leftTriggerWasPressed()) {
                 intakeButtonOn = !intakeButtonOn;
                 if (intakeButtonOn) {
@@ -143,6 +147,7 @@ public class CompetitionTeleOp extends LinearOpMode {
             launcher.addTelemetry(telemetry);
             feeder.addTelemetry(telemetry);
             intake.addTelemetry(telemetry);
+            loaderArm.addTelemetry(telemetry);
             telemetry.update();
         }
     }
