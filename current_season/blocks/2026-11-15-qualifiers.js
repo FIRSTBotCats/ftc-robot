@@ -1,4 +1,4 @@
-// IDENTIFIERS_USED=BackLeftAsDcMotor,BackRightAsDcMotor,FrontLeftAsDcMotor,FrontRightAsDcMotor,gamepad1,IntakeMotorAsDcMotor,LeftIntakeServoAsServo,MiddleStageAsServo,OutakeMotorAsDcMotor,RightIntakeServoAsServo
+// IDENTIFIERS_USED=BackLeftWheelAsDcMotor,BackRightWheelAsDcMotor,FrontLeftWheelAsDcMotor,FrontRightWheelAsDcMotor,gamepad1,IntakeMotorAsDcMotor,LauncherMotorAsDcMotor,MiddleStageAsServo,RightArmServoAsServo
 
 var Forward, Strafe, Turn, Denominator, Int, RightTrigger, LeftTrigger, LeftBumper, A, X;
 
@@ -9,7 +9,7 @@ function runOpMode() {
   Initialization_Blocks();
   linearOpMode.waitForStart();
   if (linearOpMode.opModeIsActive()) {
-    OutakeMotorAsDcMotor.setVelocity(990);
+    LauncherMotorAsDcMotor.setVelocity(990);
     while (linearOpMode.opModeIsActive()) {
       Mecanum_Wheel_Code();
       if (gamepad1.getRightBumperWasPressed()) {
@@ -27,10 +27,10 @@ function runOpMode() {
       if (gamepad1.getRightTriggerWasPressed()) {
         if (RightTrigger == 0) {
           RightTrigger = 1;
-          OutakeMotorAsDcMotor.setVelocity(970);
+          LauncherMotorAsDcMotor.setVelocity(970);
         } else {
           RightTrigger = 0;
-          OutakeMotorAsDcMotor.setVelocity(0);
+          LauncherMotorAsDcMotor.setVelocity(0);
         }
       }
       if (gamepad1.getLeftTriggerWasPressed()) {
@@ -54,25 +54,23 @@ function runOpMode() {
       if (gamepad1.getAWasPressed()) {
         if (A == 0) {
           A = 1;
-          OutakeMotorAsDcMotor.setPower(-1);
+          LauncherMotorAsDcMotor.setPower(-1);
         } else {
           A = 0;
-          OutakeMotorAsDcMotor.setPower(0);
+          LauncherMotorAsDcMotor.setPower(0);
         }
       }
       telemetry.addNumericData('X', X);
       if (gamepad1.getXWasPressed()) {
         if (X == 0) {
           X = 1;
-          LeftIntakeServoAsServo.setPosition(0.5);
-          RightIntakeServoAsServo.setPosition(0.95);
+          RightArmServoAsServo.setPosition(0.95);
         } else {
           X = 0;
-          LeftIntakeServoAsServo.setPosition(0);
-          RightIntakeServoAsServo.setPosition(0.6);
+          RightArmServoAsServo.setPosition(0.6);
         }
       }
-      telemetry.addNumericData('Velocity', OutakeMotorAsDcMotor.getVelocity());
+      telemetry.addNumericData('Velocity', LauncherMotorAsDcMotor.getVelocity());
       telemetry.update();
     }
   }
@@ -98,39 +96,39 @@ function Mecanum_Wheel_Code() {
   if (gamepad1.getDpadRight()) {
     Strafe = 0.5;
   }
-  FrontLeftAsDcMotor.setDualPower(((Forward + Strafe + Turn) / Denominator) / Int, FrontRightAsDcMotor, (((Forward - Strafe) - Turn) / Denominator) / Int);
-  BackLeftAsDcMotor.setDualPower((((Forward - Strafe) + Turn) / Denominator) / Int, BackRightAsDcMotor, ((Forward + (Strafe - Turn)) / Denominator) / Int);
+  FrontLeftWheelAsDcMotor.setDualPower(((Forward + Strafe + Turn) / Denominator) / Int, FrontRightWheelAsDcMotor, (((Forward - Strafe) - Turn) / Denominator) / Int);
+  BackLeftWheelAsDcMotor.setDualPower((((Forward - Strafe) + Turn) / Denominator) / Int, BackRightWheelAsDcMotor, ((Forward + (Strafe - Turn)) / Denominator) / Int);
 }
 
 /**
  * Describe this function...
  */
 function Initialization_Blocks() {
-  FrontLeftAsDcMotor.setDirection("REVERSE");
-  FrontRightAsDcMotor.setDirection("FORWARD");
-  BackLeftAsDcMotor.setDirection("REVERSE");
-  BackRightAsDcMotor.setDirection("FORWARD");
+  FrontLeftWheelAsDcMotor.setDirection("REVERSE");
+  FrontRightWheelAsDcMotor.setDirection("FORWARD");
+  BackLeftWheelAsDcMotor.setDirection("REVERSE");
+  BackRightWheelAsDcMotor.setDirection("FORWARD");
   IntakeMotorAsDcMotor.setDirection("FORWARD");
-  OutakeMotorAsDcMotor.setDirection("FORWARD");
-  FrontLeftAsDcMotor.setMode("STOP_AND_RESET_ENCODER");
-  FrontRightAsDcMotor.setMode("STOP_AND_RESET_ENCODER");
-  BackLeftAsDcMotor.setMode("STOP_AND_RESET_ENCODER");
-  BackRightAsDcMotor.setMode("STOP_AND_RESET_ENCODER");
+  LauncherMotorAsDcMotor.setDirection("FORWARD");
+  FrontLeftWheelAsDcMotor.setMode("STOP_AND_RESET_ENCODER");
+  FrontRightWheelAsDcMotor.setMode("STOP_AND_RESET_ENCODER");
+  BackLeftWheelAsDcMotor.setMode("STOP_AND_RESET_ENCODER");
+  BackRightWheelAsDcMotor.setMode("STOP_AND_RESET_ENCODER");
   IntakeMotorAsDcMotor.setMode("STOP_AND_RESET_ENCODER");
-  OutakeMotorAsDcMotor.setMode("STOP_AND_RESET_ENCODER");
-  FrontLeftAsDcMotor.setMode("RUN_USING_ENCODER");
-  FrontRightAsDcMotor.setMode("RUN_USING_ENCODER");
-  BackLeftAsDcMotor.setMode("RUN_USING_ENCODER");
-  BackRightAsDcMotor.setMode("RUN_USING_ENCODER");
+  LauncherMotorAsDcMotor.setMode("STOP_AND_RESET_ENCODER");
+  FrontLeftWheelAsDcMotor.setMode("RUN_USING_ENCODER");
+  FrontRightWheelAsDcMotor.setMode("RUN_USING_ENCODER");
+  BackLeftWheelAsDcMotor.setMode("RUN_USING_ENCODER");
+  BackRightWheelAsDcMotor.setMode("RUN_USING_ENCODER");
   IntakeMotorAsDcMotor.setMode("RUN_USING_ENCODER");
-  OutakeMotorAsDcMotor.setMode("RUN_USING_ENCODER");
-  FrontLeftAsDcMotor.setZeroPowerBehavior("BRAKE");
-  FrontRightAsDcMotor.setZeroPowerBehavior("BRAKE");
-  BackLeftAsDcMotor.setZeroPowerBehavior("BRAKE");
-  BackRightAsDcMotor.setZeroPowerBehavior("BRAKE");
+  LauncherMotorAsDcMotor.setMode("RUN_USING_ENCODER");
+  FrontLeftWheelAsDcMotor.setZeroPowerBehavior("BRAKE");
+  FrontRightWheelAsDcMotor.setZeroPowerBehavior("BRAKE");
+  BackLeftWheelAsDcMotor.setZeroPowerBehavior("BRAKE");
+  BackRightWheelAsDcMotor.setZeroPowerBehavior("BRAKE");
   IntakeMotorAsDcMotor.setZeroPowerBehavior("FLOAT");
-  OutakeMotorAsDcMotor.setZeroPowerBehavior("FLOAT");
-  BackLeftAsDcMotor.setVelocityPIDFCoefficients(10, 0, 0, 13.5);
+  LauncherMotorAsDcMotor.setZeroPowerBehavior("FLOAT");
+  BackLeftWheelAsDcMotor.setVelocityPIDFCoefficients(10, 0, 0, 13.5);
   RightTrigger = 1;
   LeftTrigger = 0;
   LeftBumper = 0;

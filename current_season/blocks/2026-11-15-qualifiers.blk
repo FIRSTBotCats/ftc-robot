@@ -32,9 +32,9 @@
 <field name="COMMENT">Put run blocks here.</field>
 <next>
 <block type="dcMotor_setProperty_Number" id="9#8[:R$CLV^;L$aXeq*i">
-<field name="IDENTIFIER">OutakeMotorAsDcMotor</field>
+<field name="IDENTIFIER">LauncherMotorAsDcMotor</field>
 <field name="PROP">Velocity</field>
-<data>{"IDENTIFIER":"Outake Motor"}</data>
+<data>{"IDENTIFIER":"Launcher Motor"}</data>
 <value name="VALUE">
 <shadow type="math_number" id="e1eqGO`eI:|taWWk]oo|">
 <field name="NUM">990</field>
@@ -186,9 +186,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_Number" id="(4CTVC%Wtu]T[PNA*Xiq">
-<field name="IDENTIFIER">OutakeMotorAsDcMotor</field>
+<field name="IDENTIFIER">LauncherMotorAsDcMotor</field>
 <field name="PROP">Velocity</field>
-<data>{"IDENTIFIER":"Outake Motor"}</data>
+<data>{"IDENTIFIER":"Launcher Motor"}</data>
 <value name="VALUE">
 <shadow type="math_number" id="56%fKSU9PQ)RA+~:t+FM">
 <field name="NUM">970</field>
@@ -208,9 +208,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_Number" id="nsu!=Wo=mU]x!,$vJg5*">
-<field name="IDENTIFIER">OutakeMotorAsDcMotor</field>
+<field name="IDENTIFIER">LauncherMotorAsDcMotor</field>
 <field name="PROP">Velocity</field>
-<data>{"IDENTIFIER":"Outake Motor"}</data>
+<data>{"IDENTIFIER":"Launcher Motor"}</data>
 <value name="VALUE">
 <shadow type="math_number" id="-C{z))0=CYG3Fuces*;$">
 <field name="NUM">0</field>
@@ -417,9 +417,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_Number" id="rj%qsRw_nz*w}DFYbV[u">
-<field name="IDENTIFIER">OutakeMotorAsDcMotor</field>
+<field name="IDENTIFIER">LauncherMotorAsDcMotor</field>
 <field name="PROP">Power</field>
-<data>{"IDENTIFIER":"Outake Motor"}</data>
+<data>{"IDENTIFIER":"Launcher Motor"}</data>
 <value name="VALUE">
 <shadow type="math_number">
 <field name="NUM">1</field>
@@ -442,9 +442,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_Number" id="c~*:Myi~cad1+Rc!P46Y">
-<field name="IDENTIFIER">OutakeMotorAsDcMotor</field>
+<field name="IDENTIFIER">LauncherMotorAsDcMotor</field>
 <field name="PROP">Power</field>
-<data>{"IDENTIFIER":"Outake Motor"}</data>
+<data>{"IDENTIFIER":"Launcher Motor"}</data>
 <value name="VALUE">
 <shadow type="math_number">
 <field name="NUM">1</field>
@@ -510,27 +510,15 @@
 </block>
 </value>
 <next>
-<block type="servo_setProperty_Number" id="ij9=4[zSmaKM/DS,cTrX">
-<field name="IDENTIFIER">LeftIntakeServoAsServo</field>
-<field name="PROP">Position</field>
-<data>{"IDENTIFIER":"Left Intake Servo"}</data>
-<value name="VALUE">
-<shadow type="math_number" id=",=g^NZB3[!^m_Xba17B[">
-<field name="NUM">0.5</field>
-</shadow>
-</value>
-<next>
 <block type="servo_setProperty_Number" id="R767d[sS(XGoy_CREMlP">
-<field name="IDENTIFIER">RightIntakeServoAsServo</field>
+<field name="IDENTIFIER">RightArmServoAsServo</field>
 <field name="PROP">Position</field>
-<data>{"IDENTIFIER":"Right Intake Servo"}</data>
+<data>{"IDENTIFIER":"Right Arm Servo"}</data>
 <value name="VALUE">
 <shadow type="math_number" id="*;U;^5f@giUZI|amL~xH">
 <field name="NUM">0.95</field>
 </shadow>
 </value>
-</block>
-</next>
 </block>
 </next>
 </block>
@@ -544,27 +532,15 @@
 </block>
 </value>
 <next>
-<block type="servo_setProperty_Number" id="2*XK/kV~C47Ub9{|0^ce">
-<field name="IDENTIFIER">LeftIntakeServoAsServo</field>
-<field name="PROP">Position</field>
-<data>{"IDENTIFIER":"Left Intake Servo"}</data>
-<value name="VALUE">
-<shadow type="math_number" id="NQ@?^#Ej/mZXsG[z8WX7">
-<field name="NUM">0</field>
-</shadow>
-</value>
-<next>
 <block type="servo_setProperty_Number" id="*m0DMui([8C``=C1{T4!">
-<field name="IDENTIFIER">RightIntakeServoAsServo</field>
+<field name="IDENTIFIER">RightArmServoAsServo</field>
 <field name="PROP">Position</field>
-<data>{"IDENTIFIER":"Right Intake Servo"}</data>
+<data>{"IDENTIFIER":"Right Arm Servo"}</data>
 <value name="VALUE">
 <shadow type="math_number" id="Ver3.fpbA@7lRwFG+zrw">
 <field name="NUM">0.6</field>
 </shadow>
 </value>
-</block>
-</next>
 </block>
 </next>
 </block>
@@ -583,9 +559,9 @@
 <field name="NUM">123</field>
 </shadow>
 <block type="dcMotor_getProperty_Number" id="E$Vb]ef(d~,AO!%^pw|d">
-<field name="IDENTIFIER">OutakeMotorAsDcMotor</field>
+<field name="IDENTIFIER">LauncherMotorAsDcMotor</field>
 <field name="PROP">Velocity</field>
-<data>{"IDENTIFIER":"Outake Motor"}</data>
+<data>{"IDENTIFIER":"Launcher Motor"}</data>
 </block>
 </value>
 <next>
@@ -828,9 +804,9 @@
 <next>
 <block type="dcMotor_setDualProperty_Number" id="D$+by+:mTf4}43{Kz{g`">
 <field name="PROP">Power</field>
-<field name="IDENTIFIER1">FrontLeftAsDcMotor</field>
-<field name="IDENTIFIER2">FrontRightAsDcMotor</field>
-<data>{"IDENTIFIER1":"Front Left","IDENTIFIER2":"Front Right"}</data>
+<field name="IDENTIFIER1">FrontLeftWheelAsDcMotor</field>
+<field name="IDENTIFIER2">FrontRightWheelAsDcMotor</field>
+<data>{"IDENTIFIER1":"Front Left Wheel","IDENTIFIER2":"Front Right Wheel"}</data>
 <value name="VALUE1">
 <shadow type="math_number" id=")-uSH+i+_`T2QZcN7Q*/">
 <field name="NUM">0</field>
@@ -978,9 +954,9 @@
 <next>
 <block type="dcMotor_setDualProperty_Number" id="ei4}031uWXcdT)-tv`sK">
 <field name="PROP">Power</field>
-<field name="IDENTIFIER1">BackLeftAsDcMotor</field>
-<field name="IDENTIFIER2">BackRightAsDcMotor</field>
-<data>{"IDENTIFIER1":"Back Left","IDENTIFIER2":"Back Right"}</data>
+<field name="IDENTIFIER1">BackLeftWheelAsDcMotor</field>
+<field name="IDENTIFIER2">BackRightWheelAsDcMotor</field>
+<data>{"IDENTIFIER1":"Back Left Wheel","IDENTIFIER2":"Back Right Wheel"}</data>
 <value name="VALUE1">
 <shadow type="math_number" id="uexM5Wj-|bli7muvI+z6">
 <field name="NUM">0</field>
@@ -1151,9 +1127,9 @@
 <comment pinned="false" h="80" w="160">Describe this function...</comment>
 <statement name="STACK">
 <block type="dcMotor_setProperty_Direction" id="{hq#?vzFP-i@?j5QlZ]A">
-<field name="IDENTIFIER">FrontLeftAsDcMotor</field>
+<field name="IDENTIFIER">FrontLeftWheelAsDcMotor</field>
 <field name="PROP">Direction</field>
-<data>{"IDENTIFIER":"Front Left"}</data>
+<data>{"IDENTIFIER":"Front Left Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_direction" id="MkgOZ0s#_)G~s=AwVHA@">
 <field name="DIRECTION">REVERSE</field>
@@ -1161,9 +1137,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_Direction" id="@I8l+1nvrUl@g0fB2%iY">
-<field name="IDENTIFIER">FrontRightAsDcMotor</field>
+<field name="IDENTIFIER">FrontRightWheelAsDcMotor</field>
 <field name="PROP">Direction</field>
-<data>{"IDENTIFIER":"Front Right"}</data>
+<data>{"IDENTIFIER":"Front Right Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_direction" id="2n]hDeL0X8eTc@SP[V|X">
 <field name="DIRECTION">FORWARD</field>
@@ -1171,9 +1147,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_Direction" id="z4K.`9QYJa1OUFTI?MgH">
-<field name="IDENTIFIER">BackLeftAsDcMotor</field>
+<field name="IDENTIFIER">BackLeftWheelAsDcMotor</field>
 <field name="PROP">Direction</field>
-<data>{"IDENTIFIER":"Back Left"}</data>
+<data>{"IDENTIFIER":"Back Left Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_direction" id="B6?ho{sN4ldfdS(l]yca">
 <field name="DIRECTION">REVERSE</field>
@@ -1181,9 +1157,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_Direction" id="1}{[j:1#}v|Uoa2HJIbp">
-<field name="IDENTIFIER">BackRightAsDcMotor</field>
+<field name="IDENTIFIER">BackRightWheelAsDcMotor</field>
 <field name="PROP">Direction</field>
-<data>{"IDENTIFIER":"Back Right"}</data>
+<data>{"IDENTIFIER":"Back Right Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_direction" id="W4w^1ja;*X^5R[F=3Rwo">
 <field name="DIRECTION">FORWARD</field>
@@ -1201,9 +1177,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_Direction" id="KJ?{,Xz,{_/.!Xs,YlMU">
-<field name="IDENTIFIER">OutakeMotorAsDcMotor</field>
+<field name="IDENTIFIER">LauncherMotorAsDcMotor</field>
 <field name="PROP">Direction</field>
-<data>{"IDENTIFIER":"Outake Motor"}</data>
+<data>{"IDENTIFIER":"Launcher Motor"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_direction" id="K*slyGm4OFmH`Z#J?gZD">
 <field name="DIRECTION">FORWARD</field>
@@ -1211,9 +1187,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_RunMode" id=":)7s}rbn?PG{O0,+OWvM">
-<field name="IDENTIFIER">FrontLeftAsDcMotor</field>
+<field name="IDENTIFIER">FrontLeftWheelAsDcMotor</field>
 <field name="PROP">Mode</field>
-<data>{"IDENTIFIER":"Front Left"}</data>
+<data>{"IDENTIFIER":"Front Left Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_runMode" id="cKjvDSu$fN*s3Jc=AcE;">
 <field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
@@ -1221,9 +1197,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_RunMode" id=";EE62JvK4.tg+Bf)~oQ+">
-<field name="IDENTIFIER">FrontRightAsDcMotor</field>
+<field name="IDENTIFIER">FrontRightWheelAsDcMotor</field>
 <field name="PROP">Mode</field>
-<data>{"IDENTIFIER":"Front Right"}</data>
+<data>{"IDENTIFIER":"Front Right Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_runMode" id="x4K0su;.}O#gx02d8V7S">
 <field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
@@ -1231,9 +1207,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_RunMode" id="IKC;O47.BV;dAuL{s$Jn">
-<field name="IDENTIFIER">BackLeftAsDcMotor</field>
+<field name="IDENTIFIER">BackLeftWheelAsDcMotor</field>
 <field name="PROP">Mode</field>
-<data>{"IDENTIFIER":"Back Left"}</data>
+<data>{"IDENTIFIER":"Back Left Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_runMode" id="l+.Cr11x@ICejG4G4^k;">
 <field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
@@ -1241,9 +1217,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_RunMode" id="*yRZzG/N]p`.7pZEg9ey">
-<field name="IDENTIFIER">BackRightAsDcMotor</field>
+<field name="IDENTIFIER">BackRightWheelAsDcMotor</field>
 <field name="PROP">Mode</field>
-<data>{"IDENTIFIER":"Back Right"}</data>
+<data>{"IDENTIFIER":"Back Right Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_runMode" id="!cqxTz%p,-(9plT:,bKK">
 <field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
@@ -1261,9 +1237,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_RunMode" id="@?p4b^c|.j5kFY_R$J-8">
-<field name="IDENTIFIER">OutakeMotorAsDcMotor</field>
+<field name="IDENTIFIER">LauncherMotorAsDcMotor</field>
 <field name="PROP">Mode</field>
-<data>{"IDENTIFIER":"Outake Motor"}</data>
+<data>{"IDENTIFIER":"Launcher Motor"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_runMode" id="pKTThTY|5a3kveZ:9rB;">
 <field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
@@ -1271,9 +1247,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_RunMode" id="zRPk{YEory4W^5lX~ode">
-<field name="IDENTIFIER">FrontLeftAsDcMotor</field>
+<field name="IDENTIFIER">FrontLeftWheelAsDcMotor</field>
 <field name="PROP">Mode</field>
-<data>{"IDENTIFIER":"Front Left"}</data>
+<data>{"IDENTIFIER":"Front Left Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_runMode" id="pxB)ds6BHxD1#H3O;vFK">
 <field name="RUN_MODE">RUN_USING_ENCODER</field>
@@ -1281,9 +1257,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_RunMode" id="?`lF|};(j/D|o`{,q?$x">
-<field name="IDENTIFIER">FrontRightAsDcMotor</field>
+<field name="IDENTIFIER">FrontRightWheelAsDcMotor</field>
 <field name="PROP">Mode</field>
-<data>{"IDENTIFIER":"Front Right"}</data>
+<data>{"IDENTIFIER":"Front Right Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_runMode" id="MiRc}od[mNmR1BYu%h=J">
 <field name="RUN_MODE">RUN_USING_ENCODER</field>
@@ -1291,9 +1267,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_RunMode" id="Q{1/`!KI+o7$0M-s3X51">
-<field name="IDENTIFIER">BackLeftAsDcMotor</field>
+<field name="IDENTIFIER">BackLeftWheelAsDcMotor</field>
 <field name="PROP">Mode</field>
-<data>{"IDENTIFIER":"Back Left"}</data>
+<data>{"IDENTIFIER":"Back Left Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_runMode" id="N$0tg$D0!^IGE{`D@n72">
 <field name="RUN_MODE">RUN_USING_ENCODER</field>
@@ -1301,9 +1277,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_RunMode" id=";]Qv(+aXyg^ck|k6(kt7">
-<field name="IDENTIFIER">BackRightAsDcMotor</field>
+<field name="IDENTIFIER">BackRightWheelAsDcMotor</field>
 <field name="PROP">Mode</field>
-<data>{"IDENTIFIER":"Back Right"}</data>
+<data>{"IDENTIFIER":"Back Right Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_runMode" id="}25Ac`+w[.~iT!.aheY?">
 <field name="RUN_MODE">RUN_USING_ENCODER</field>
@@ -1321,9 +1297,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_RunMode" id="IL3D^h]0Z!8~Q)f~7K^e">
-<field name="IDENTIFIER">OutakeMotorAsDcMotor</field>
+<field name="IDENTIFIER">LauncherMotorAsDcMotor</field>
 <field name="PROP">Mode</field>
-<data>{"IDENTIFIER":"Outake Motor"}</data>
+<data>{"IDENTIFIER":"Launcher Motor"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_runMode" id="0}0qYGTQWD)_{:xi%zVF">
 <field name="RUN_MODE">RUN_USING_ENCODER</field>
@@ -1331,9 +1307,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_ZeroPowerBehavior" id="Ja3y7gv%MD/Q%nU[_~_P">
-<field name="IDENTIFIER">FrontLeftAsDcMotor</field>
+<field name="IDENTIFIER">FrontLeftWheelAsDcMotor</field>
 <field name="PROP">ZeroPowerBehavior</field>
-<data>{"IDENTIFIER":"Front Left"}</data>
+<data>{"IDENTIFIER":"Front Left Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="-oR`8ESWN^,}sr#XfZVH">
 <field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
@@ -1341,9 +1317,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_ZeroPowerBehavior" id="DwH}|tqRqj(bB7WNbJ(%">
-<field name="IDENTIFIER">FrontRightAsDcMotor</field>
+<field name="IDENTIFIER">FrontRightWheelAsDcMotor</field>
 <field name="PROP">ZeroPowerBehavior</field>
-<data>{"IDENTIFIER":"Front Right"}</data>
+<data>{"IDENTIFIER":"Front Right Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="7ypw$g;pdB*/ekE-Dg#D">
 <field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
@@ -1351,9 +1327,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_ZeroPowerBehavior" id="rAaK}e50TXJsY;}jA`fX">
-<field name="IDENTIFIER">BackLeftAsDcMotor</field>
+<field name="IDENTIFIER">BackLeftWheelAsDcMotor</field>
 <field name="PROP">ZeroPowerBehavior</field>
-<data>{"IDENTIFIER":"Back Left"}</data>
+<data>{"IDENTIFIER":"Back Left Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="y]zjK$H[xubRh|Y%1ND0">
 <field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
@@ -1361,9 +1337,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_ZeroPowerBehavior" id="G]g@}*gNf]-4xPcxqdSv">
-<field name="IDENTIFIER">BackRightAsDcMotor</field>
+<field name="IDENTIFIER">BackRightWheelAsDcMotor</field>
 <field name="PROP">ZeroPowerBehavior</field>
-<data>{"IDENTIFIER":"Back Right"}</data>
+<data>{"IDENTIFIER":"Back Right Wheel"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="0yVLB8v1]ah0yvuUlfnZ">
 <field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
@@ -1381,9 +1357,9 @@
 </value>
 <next>
 <block type="dcMotor_setProperty_ZeroPowerBehavior" id="VQuY7YBzr]Vpx%jRK95h">
-<field name="IDENTIFIER">OutakeMotorAsDcMotor</field>
+<field name="IDENTIFIER">LauncherMotorAsDcMotor</field>
 <field name="PROP">ZeroPowerBehavior</field>
-<data>{"IDENTIFIER":"Outake Motor"}</data>
+<data>{"IDENTIFIER":"Launcher Motor"}</data>
 <value name="VALUE">
 <shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="muMycN`08HfSSY;b}8yn">
 <field name="ZERO_POWER_BEHAVIOR">FLOAT</field>
@@ -1391,8 +1367,8 @@
 </value>
 <next>
 <block type="dcMotor_setVelocityPIDFCoefficients" id="6KJ}Gj)0|uUcPil$x2Q~">
-<field name="IDENTIFIER">BackLeftAsDcMotor</field>
-<data>{"IDENTIFIER":"Back Left"}</data>
+<field name="IDENTIFIER">BackLeftWheelAsDcMotor</field>
+<data>{"IDENTIFIER":"Back Left Wheel"}</data>
 <value name="P">
 <shadow type="math_number" id="O5kRd`08UVf*PV28L?)V">
 <field name="NUM">10</field>
@@ -1507,6 +1483,6 @@
 </xml>
 <?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
 <Extra>
-<OpModeMeta flavor="TELEOP" group="" />
-<Enabled value="true" />
+<OpModeMeta flavor="TELEOP" group=""/>
+<Enabled value="true"/>
 </Extra>
