@@ -21,7 +21,10 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Feeder;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 
-@Autonomous(name = "Shoot&Park AutoPath", group = "Autonomous")
+// When this Autonomous ends, the Driver Station automatically selects the
+// driver-controlled TeleOp, so drivers only need to press Init and Start.
+@Autonomous(name = "Shoot&Park AutoPath", group = "Autonomous",
+        preselectTeleOp = CompetitionTeleOp.NAME)
 public class AutoPath extends LinearOpMode {
 
     // Shoot once the flywheel reaches 95% of its target speed (encoder ticks per second).
