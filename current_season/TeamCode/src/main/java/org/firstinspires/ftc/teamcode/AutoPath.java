@@ -35,18 +35,27 @@ public class AutoPath extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(59, 11, 90);
-    private final Pose point1 = poseFactory.of(59.0306, 17.6398, 89.736);
-    private final Pose point2 = poseFactory.of(58.584, 34.1989, -88.4552);
-    private final Pose point3 = poseFactory.of(22.7277, 34.2884, -0.143);
-    private final Pose point4 = poseFactory.of(21.8526, 99.2328, -89.228);
-    private final Pose point5 = poseFactory.of(5.8825, 99.134, 0.3546);
+    // From the Pedro Visualizer file "Robot shooting and parking" (2026-12-13).
+    // Inches from the field's bottom-left corner. The robot faces up the field
+    // (90 degrees) the whole time: it never turns, it strafes left on paths 3 and 5.
+    // Start: robot's back against the wall (center 8 in out, for a 16 in robot).
+    private final Pose start = poseFactory.of(59, 8, 90);
+    private final Pose point1 = poseFactory.of(58.9546, 21.3497, 90);  // shoot here
+    private final Pose point2 = poseFactory.of(58.584, 34.1989, 90);
+    private final Pose point3 = poseFactory.of(22.7277, 34.2884, 90);
+    private final Pose point4 = poseFactory.of(22.4941, 95.7755, 90);
+    private final Pose point5 = poseFactory.of(9.6263, 95.6483, 90);   // park
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
             follow(follower, path1()),
-            shoot(),  // shoot the preloaded game piece before driving away
+            // Shoot all 4 preloaded game pieces before driving away. Each shoot()
+            // waits for the flywheel to get back to speed before feeding again.
+            shoot(),
+            shoot(),
+            shoot(),
+            shoot(),
             follow(follower, path2()),
             follow(follower, path3()),
             follow(follower, path4()),
@@ -79,7 +88,7 @@ public class AutoPath extends LinearOpMode {
         feeder.rest();
 
         waitForStart();
-        // Start the flywheel now so it's at speed by the end of path 1 (about 6.6 in).
+        // Start the flywheel now so it's at speed by the end of path 1 (about 13 in).
         launcher.spinUp();
         schedule(autoRoutine());
 
@@ -102,22 +111,22 @@ public class AutoPath extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.line(start, point1).tangent();
+        return Paths.line(start, point1).constant(point1);
     }
 
     public Path path2() {
-        return Paths.line(point1, point2).reverseTangent();
+        return Paths.line(point1, point2).constant(point2);
     }
 
     public Path path3() {
-        return Paths.line(point2, point3).reverseTangent();
+        return Paths.line(point2, point3).constant(point3);
     }
 
     public Path path4() {
-        return Paths.line(point3, point4).reverseTangent();
+        return Paths.line(point3, point4).constant(point4);
     }
 
     public Path path5() {
-        return Paths.line(point4, point5).reverseTangent();
+        return Paths.line(point4, point5).constant(point5);
     }
 }
