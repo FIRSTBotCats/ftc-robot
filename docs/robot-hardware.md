@@ -49,8 +49,11 @@ device" error.
 
 Other devices:
 
-- **Control Hub servos:** 0 = Left Intake Servo (continuous rotation), 1 = Middle Stage (feeder)
-- **Expansion Hub servos:** 0 = Right Intake Servo (continuous rotation)
+- **Control Hub servo:** 1 = Middle Stage (feeder)
+- **Expansion Hub servo:** port 0 = `Right Arm Servo`, a regular **Servo**
+  (position control) for the loader arm (`subsystems/LoaderArm.java`). Gamepad 1 X
+  alternates it between 0.60 and 0.95. It used to be "Right Intake Servo"
+  (continuous rotation); it was renamed because it isn't part of the intake.
 - **Control Hub I2C bus 0:** `imu`, the Control Hub's built-in IMU (BHI260AP chip)
 - **Control Hub I2C bus 1:** `Range Sensor` (Modern Robotics, or "MR", Range Sensor)
 - **USB:** `Logitech Cam` webcam
