@@ -20,6 +20,9 @@ import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
  *   Left stick       drive forward/back and strafe
  *   Right stick X    turn
  *   D-pad            slow nudge (half speed) forward/back/left/right
+ *   Hold Y + D-pad up / down
+ *                    launcher speed: +20 / -20 ticks per second, instead of
+ *                    nudging. The Driver Station shows "Velocity: actual / target".
  *   Right bumper     toggle slow mode
  *   Right trigger    launcher: stop / spin, alternating
  *   A                launcher: stop / full reverse, alternating
@@ -27,6 +30,12 @@ import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
  *   X                loader arm: alternate positions (0.60 and 0.95)
  *   Left trigger     intake: run / stop, alternating
  *   Left bumper      intake: eject / stop, alternating
+ *
+ * Controls (gamepad 2, optional):
+ *   D-pad up / down  launcher speed: +20 / -20 ticks per second
+ *
+ * The launcher speed goes back to the starting value
+ * (Launcher.SHOOTING_VELOCITY) each time the OpMode starts.
  *
  * Every toggle button keeps its OWN on/off memory, exactly like the Blocks
  * version, so each button does what the driver is used to. For example,
@@ -77,17 +86,21 @@ public class CompetitionTeleOp extends LinearOpMode {
             double strafe = gamepad1.left_stick_x;
             double turn = gamepad1.right_stick_x;
 
-            if (gamepad1.dpad_up) {
-                forward = DPAD_SPEED;
-            }
-            if (gamepad1.dpad_down) {
-                forward = -DPAD_SPEED;
-            }
-            if (gamepad1.dpad_left) {
-                strafe = -DPAD_SPEED;
-            }
-            if (gamepad1.dpad_right) {
-                strafe = DPAD_SPEED;
+            // While Y is held, the D-pad adjusts launcher speed instead of driving.
+            boolean adjustingLauncherSpeed = gamepad1.y;
+            if (!adjustingLauncherSpeed) {
+                if (gamepad1.dpad_up) {
+                    forward = DPAD_SPEED;
+                }
+                if (gamepad1.dpad_down) {
+                    forward = -DPAD_SPEED;
+                }
+                if (gamepad1.dpad_left) {
+                    strafe = -DPAD_SPEED;
+                }
+                if (gamepad1.dpad_right) {
+                    strafe = DPAD_SPEED;
+                }
             }
 
             if (gamepad1.rightBumperWasPressed()) {
@@ -111,6 +124,19 @@ public class CompetitionTeleOp extends LinearOpMode {
                 } else {
                     launcher.stop();
                 }
+            }
+            // Read every "was pressed" each loop, even when Y isn't held. Each one
+            // remembers a press until it's read, so skipping it would let an
+            // earlier driving nudge change the speed the next time Y is held.
+            boolean speedUpPressed = gamepad1.dpadUpWasPressed();
+            boolean speedDownPressed = gamepad1.dpadDownWasPressed();
+            boolean partnerSpeedUpPressed = gamepad2.dpadUpWasPressed();
+            boolean partnerSpeedDownPressed = gamepad2.dpadDownWasPressed();
+            if ((adjustingLauncherSpeed && speedUpPressed) || partnerSpeedUpPressed) {
+                launcher.increaseSpeed();
+            }
+            if ((adjustingLauncherSpeed && speedDownPressed) || partnerSpeedDownPressed) {
+                launcher.decreaseSpeed();
             }
 
             // ---- Feeder ----
