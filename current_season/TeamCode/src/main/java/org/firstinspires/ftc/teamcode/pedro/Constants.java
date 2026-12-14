@@ -83,11 +83,10 @@ public class Constants {
     });
 
     // How the robot moves and brakes, measured by AutoTune's "Foresight" procedure
-    // on 2026-11-20 (headingFeedback was lowered by hand later; see below).
-    // Speeds are in inches per second.
-    // If the robot still wiggles or shakes sideways while following a path, try
-    // lowering the "Lateral" (sideways) controllers next: they came out about 4x
-    // higher than Pedro's example (1.15 and 0.43 vs. 0.30 and 0.10).
+    // on 2026-11-20. Speeds are in inches per second.
+    // If the robot wiggles or shakes while following a path, try lowering
+    // headingFeedback (turning correction) and the "Lateral" (sideways)
+    // controllers first: ours came out about 3-4x higher than Pedro's example.
     public static ForesightConfig foresightConfig = new ForesightConfig(c -> {
         Controller primaryTranslationalForward = Controller.proportional(0.2921471699641384);
         Controller secondaryTranslationalForward = Controller.proportional(0.10794057298559673);
