@@ -21,6 +21,8 @@ public class TwoWheelTuner extends Procedure {
     @Override
     public void run() throws InterruptedException {
         Inputs setup = inputs("Setup", "Set encoder, IMU, and Control Hub orientation");
+        // BotCats: our pods are now named lf and rr to match these defaults. They were
+        // "Back Left Odometry Pod" (forward) and "Back Right Odometry Pod" (strafe).
         Inputs.Field<String> forwardPodName = setup.s("Forward Encoder Motor Name").withDefault("lf");
         Inputs.Field<String> strafePodName = setup.s("Strafe Encoder Motor Name").withDefault("rr");
         Inputs.Field<String> imuName = setup.s("IMU HardwareMap Name").withDefault("imu");
