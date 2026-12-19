@@ -65,7 +65,7 @@ public class AutoPath extends LinearOpMode {
     private static final double WALL_PUSH_TIMEOUT_MS = 3000;
     // The robot must not be touching the wall when Autonomous ends, so after
     // finding the wall it moves this far back to the right (away from it).
-    private static final double WALL_BACK_OFF_INCHES = 1;
+    private static final double WALL_BACK_OFF_INCHES = 2;
     // Give up on the back-off move after this long, so it can't get stuck.
     private static final double WALL_BACK_OFF_TIMEOUT_MS = 1500;
 
