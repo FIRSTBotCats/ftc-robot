@@ -50,7 +50,11 @@ device" error.
 
 Other devices:
 
-- **Control Hub servo:** 1 = Middle Stage (feeder)
+- **Control Hub servos:** 0 = `Agitation Cam Servo`, a **Continuous Rotation
+  Servo** (it spins instead of moving to a position). It's a REV Smart Robot
+  Servo (REV-41-1097) in continuous mode. Each feed turns it about 140 degrees
+  clockwise, timed (`subsystems/Feeder.java`). It used to be
+  "Left Intake Servo". 1 = Middle Stage (feeder)
 - **Expansion Hub servo:** port 0 = `Right Arm Servo`, a regular **Servo**
   (position control) for the loader arm (`subsystems/LoaderArm.java`). Gamepad 1 X
   alternates it between 0.60 and 0.95. It used to be "Right Intake Servo"
