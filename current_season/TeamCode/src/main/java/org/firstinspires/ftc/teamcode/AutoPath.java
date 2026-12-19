@@ -63,6 +63,11 @@ public class AutoPath extends LinearOpMode {
     private static final double WALL_IGNORE_START_MS = 400;
     // Stop pushing after this long even if the wall is never detected.
     private static final double WALL_PUSH_TIMEOUT_MS = 3000;
+    // The robot must not be touching the wall when Autonomous ends, so after
+    // finding the wall it moves this far back to the right (away from it).
+    private static final double WALL_BACK_OFF_INCHES = 1;
+    // Give up on the back-off move after this long, so it can't get stuck.
+    private static final double WALL_BACK_OFF_TIMEOUT_MS = 1500;
 
     private static final String[] DRIVE_MOTOR_NAMES = {
             "Front Left Wheel", "Back Left Wheel", "Front Right Wheel", "Back Right Wheel"};
@@ -131,7 +136,8 @@ public class AutoPath extends LinearOpMode {
     }
 
     // Strafe left slowly until the drive motors' current shows the robot is
-    // pushing against the wall (or until WALL_PUSH_TIMEOUT_MS), then stop.
+    // pushing against the wall (or until WALL_PUSH_TIMEOUT_MS), stop, then
+    // move WALL_BACK_OFF_INCHES back to the right so it isn't touching the wall.
     private Command parkAgainstWall() {
         return sequential(
             instant(() -> {
@@ -145,7 +151,17 @@ public class AutoPath extends LinearOpMode {
                 sequential(
                     waitMs(WALL_PUSH_TIMEOUT_MS),
                     instant(() -> parkStatus = "Timed out (wall not detected)"))),
-            instant(() -> follower.manual(0, 0, 0))
+            instant(() -> follower.manual(0, 0, 0)),
+            instant(() -> {
+                // Start from wherever the robot actually stopped.
+                Pose here = follower.pose();
+                Pose offWall = poseFactory.of(here.x() + WALL_BACK_OFF_INCHES, here.y(), 90);
+                follower.follow(Paths.line(here, offWall).constant(offWall));
+                parkStatus += ", backing off " + WALL_BACK_OFF_INCHES + " in";
+            }),
+            race(
+                waitUntil(() -> !follower.following()),
+                waitMs(WALL_BACK_OFF_TIMEOUT_MS))
         );
     }
 
