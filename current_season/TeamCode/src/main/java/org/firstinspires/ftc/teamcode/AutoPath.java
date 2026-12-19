@@ -16,6 +16,10 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Feeder;
@@ -41,9 +45,38 @@ public class AutoPath extends LinearOpMode {
     // shoot() then waits about 2 seconds for the feeder before the robot drives on.
     private static final double EXTRA_SHOT_DELAY_MS = 3000;
 
+    // ---- Parking against the wall ----
+    // Path 5 stops this many inches short of the park spot; then the robot
+    // strafes left slowly until it bumps the wall.
+    private static final double WALL_APPROACH_GAP_INCHES = 4;
+    // Strafe power for the final push. In Pedro, positive strafe is LEFT. If the
+    // robot slides right instead, make this negative.
+    private static final double WALL_PUSH_STRAFE_POWER = 0.35;
+    // Wheels pushing against a wall draw more electrical current (amps) than
+    // wheels that are moving, because they're working harder. When the four
+    // drive motors together draw more than this for WALL_CONFIRM_MS, we've hit
+    // the wall. Starting guess: watch "Drive current" on the Driver Station
+    // while it slides and while it pushes, and set this between the two.
+    private static final double WALL_CURRENT_AMPS = 8.0;
+    private static final double WALL_CONFIRM_MS = 150;
+    // Starting to move also draws extra current, so ignore the first moment.
+    private static final double WALL_IGNORE_START_MS = 400;
+    // Stop pushing after this long even if the wall is never detected.
+    private static final double WALL_PUSH_TIMEOUT_MS = 3000;
+
+    private static final String[] DRIVE_MOTOR_NAMES = {
+            "Front Left Wheel", "Back Left Wheel", "Front Right Wheel", "Back Right Wheel"};
+
     private Follower follower;
     private Launcher launcher;
     private Feeder feeder;
+    private final DcMotorEx[] driveMotors = new DcMotorEx[DRIVE_MOTOR_NAMES.length];
+
+    private final ElapsedTime wallPushTimer = new ElapsedTime();
+    // When the current first went above WALL_CURRENT_AMPS, or -1 if it's below.
+    private double highCurrentSinceMs = -1;
+    private double lastDriveCurrentAmps = 0;
+    private String parkStatus = "";
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -57,6 +90,9 @@ public class AutoPath extends LinearOpMode {
     private final Pose point3 = poseFactory.of(22.7277, 34.2884, 90);
     private final Pose point4 = poseFactory.of(22.4941, 95.7755, 90);
     private final Pose point5 = poseFactory.of(9.6263, 95.6483, 90);   // park
+    // Where path 5 now stops: WALL_APPROACH_GAP_INCHES short of the park spot
+    // (to the right of it). The push to the wall covers the rest.
+    private final Pose nearWall = poseFactory.of(point5.x() + WALL_APPROACH_GAP_INCHES, point5.y(), 90);
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -74,7 +110,8 @@ public class AutoPath extends LinearOpMode {
             follow(follower, path2()),
             follow(follower, path3()),
             follow(follower, path4()),
-            follow(follower, path5())
+            follow(follower, path5()),
+            parkAgainstWall()
         );
     }
 
@@ -91,12 +128,62 @@ public class AutoPath extends LinearOpMode {
         );
     }
 
+    // Strafe left slowly until the drive motors' current shows the robot is
+    // pushing against the wall (or until WALL_PUSH_TIMEOUT_MS), then stop.
+    private Command parkAgainstWall() {
+        return sequential(
+            instant(() -> {
+                follower.manual(0, WALL_PUSH_STRAFE_POWER, 0);
+                wallPushTimer.reset();
+                highCurrentSinceMs = -1;
+                parkStatus = "Pushing toward wall";
+            }),
+            race(
+                waitUntil(this::againstWall),
+                sequential(
+                    waitMs(WALL_PUSH_TIMEOUT_MS),
+                    instant(() -> parkStatus = "Timed out (wall not detected)"))),
+            instant(() -> follower.manual(0, 0, 0))
+        );
+    }
+
+    // True once the total drive current has stayed high for WALL_CONFIRM_MS.
+    private boolean againstWall() {
+        lastDriveCurrentAmps = totalDriveCurrentAmps();
+        double nowMs = wallPushTimer.milliseconds();
+        if (nowMs < WALL_IGNORE_START_MS || lastDriveCurrentAmps < WALL_CURRENT_AMPS) {
+            highCurrentSinceMs = -1;
+            return false;
+        }
+        if (highCurrentSinceMs < 0) {
+            highCurrentSinceMs = nowMs;
+        }
+        if (nowMs - highCurrentSinceMs >= WALL_CONFIRM_MS) {
+            parkStatus = String.format("At wall (%.1f A)", lastDriveCurrentAmps);
+            return true;
+        }
+        return false;
+    }
+
+    private double totalDriveCurrentAmps() {
+        double total = 0;
+        for (DcMotorEx motor : driveMotors) {
+            total += motor.getCurrent(CurrentUnit.AMPS);
+        }
+        return total;
+    }
+
     @Override
     public void runOpMode() {
         Scheduler.reset();
         follower = Constants.create(hardwareMap, MAX_PATH_SPEED);
         follower.setPose(start);
         follower.update();
+
+        // Only used to read current; Pedro still drives these motors.
+        for (int i = 0; i < DRIVE_MOTOR_NAMES.length; i++) {
+            driveMotors[i] = hardwareMap.get(DcMotorEx.class, DRIVE_MOTOR_NAMES[i]);
+        }
 
         launcher = new Launcher(hardwareMap);
         feeder = new Feeder(hardwareMap);
@@ -121,6 +208,12 @@ public class AutoPath extends LinearOpMode {
                 telemetry.addData("Path number", follower.pathIndex());
             }
 
+            if (!parkStatus.isEmpty()) {
+                telemetry.addData("Park", parkStatus);
+                telemetry.addData("Drive current (A)", "%.1f (wall at %.1f)",
+                        lastDriveCurrentAmps, WALL_CURRENT_AMPS);
+            }
+
             telemetry.update();
         }
     }
@@ -142,6 +235,6 @@ public class AutoPath extends LinearOpMode {
     }
 
     public Path path5() {
-        return Paths.line(point4, point5).constant(point5);
+        return Paths.line(point4, nearWall).constant(nearWall);
     }
 }
