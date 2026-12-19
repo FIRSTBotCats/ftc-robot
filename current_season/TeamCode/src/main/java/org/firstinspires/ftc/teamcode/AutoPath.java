@@ -85,7 +85,9 @@ public class AutoPath extends LinearOpMode {
     // (90 degrees) the whole time: it never turns, it strafes left on paths 3 and 5.
     // Start: robot's back against the wall (center 8 in out, for a 16 in robot).
     private final Pose start = poseFactory.of(59, 8, 90);
-    private final Pose point1 = poseFactory.of(58.9546, 21.3497, 90);  // shoot here
+    // Shoot here. Path 1 is 50% longer than in the Visualizer file (20 in
+    // instead of 13.3 in), changed on 2026-12-18; it was (58.9546, 21.3497).
+    private final Pose point1 = poseFactory.of(58.932, 28.0246, 90);
     private final Pose point2 = poseFactory.of(58.584, 34.1989, 90);
     private final Pose point3 = poseFactory.of(22.7277, 34.2884, 90);
     private final Pose point4 = poseFactory.of(22.4941, 95.7755, 90);
@@ -190,7 +192,7 @@ public class AutoPath extends LinearOpMode {
         feeder.rest();
 
         waitForStart();
-        // Start the flywheel now so it's at speed by the end of path 1 (about 13 in).
+        // Start the flywheel now so it's at speed by the end of path 1 (about 20 in).
         launcher.spinUp();
         schedule(autoRoutine());
 
