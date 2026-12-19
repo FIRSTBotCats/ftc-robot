@@ -26,7 +26,8 @@ import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
  *   Right bumper     toggle slow mode
  *   Right trigger    launcher: stop / spin, alternating
  *   A                launcher: stop / full reverse, alternating
- *   B                feed one game piece into the launcher
+ *   B                feed one game piece into the launcher, and turn the
+ *                    agitation cam clockwise for a set time (see Feeder.java)
  *   X                loader arm: alternate positions (0.60 and 0.95)
  *   Left trigger     intake: run / stop, alternating
  *   Left bumper      intake: eject / stop, alternating
