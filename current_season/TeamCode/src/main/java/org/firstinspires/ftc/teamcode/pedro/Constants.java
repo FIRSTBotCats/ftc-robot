@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.pedro;
 
 import com.pedropathing.algorithm.Foresight;
 import com.pedropathing.algorithm.ForesightConfig;
+import com.pedropathing.config.Configuration;
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Matrix;
@@ -87,7 +88,7 @@ public class Constants {
     // If the robot wiggles or shakes while following a path, try lowering
     // headingFeedback (turning correction) and the "Lateral" (sideways)
     // controllers first: ours came out about 3-4x higher than Pedro's example.
-    public static ForesightConfig foresightConfig = new ForesightConfig(c -> {
+    private static final Configuration<ForesightConfig> MEASURED_FORESIGHT = c -> {
         Controller primaryTranslationalForward = Controller.proportional(0.2921471699641384);
         Controller secondaryTranslationalForward = Controller.proportional(0.10794057298559673);
         Controller primaryTranslationalLateral = Controller.proportional(1.1507701949881464);
@@ -111,7 +112,8 @@ public class Constants {
         c.maxAchievableStrafeVelocity.set(49.29670937450835);
         c.naturalForwardDeceleration.set(30.88193075951379);
         c.naturalStrafeDeceleration.set(64.84657026902705);
-    });
+    };
+    public static ForesightConfig foresightConfig = new ForesightConfig(MEASURED_FORESIGHT);
 
     /**
      * Creates the Follower: the object an Autonomous OpMode uses to drive along paths.
@@ -122,5 +124,21 @@ public class Constants {
                 new TwoWheelLocalizer(hardwareMap, localizerConfig),
                 new Mecanum(hardwareMap, drivetrainConfig),
                 new Foresight(foresightConfig));
+    }
+
+    /**
+     * Same as create(), but the robot never drives faster than maxPathSpeed
+     * (inches per second) along a path. Full speed is about 61 in/s forward.
+     * Each call makes its own settings, so other OpModes keep full speed.
+     */
+    public static Follower create(HardwareMap hardwareMap, double maxPathSpeed) {
+        ForesightConfig slowerConfig = new ForesightConfig(c -> {
+            MEASURED_FORESIGHT.configure(c);
+            c.maxPathSpeed.set(maxPathSpeed);
+        });
+        return new Follower(
+                new TwoWheelLocalizer(hardwareMap, localizerConfig),
+                new Mecanum(hardwareMap, drivetrainConfig),
+                new Foresight(slowerConfig));
     }
 }

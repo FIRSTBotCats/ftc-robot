@@ -32,6 +32,15 @@ public class AutoPath extends LinearOpMode {
     // Don't wait longer than this for the flywheel, so a slow spin-up can't stall the auto.
     private static final double SPIN_UP_TIMEOUT_MS = 2000;
 
+    // Drive 30% slower than full speed (about 61 inches per second), because
+    // full speed was too fast for this route (2026-12-18).
+    private static final double MAX_PATH_SPEED = 0.7 * Constants.foresightConfig.maxAchievableForwardVelocity.get();
+
+    // After the 4 normal shots, wait and feed once more, in case a slow game
+    // piece didn't reach the launcher in time (on 2026-12-18 only 3 of 4 went).
+    // shoot() then waits about 2 seconds for the feeder before the robot drives on.
+    private static final double EXTRA_SHOT_DELAY_MS = 3000;
+
     private Follower follower;
     private Launcher launcher;
     private Feeder feeder;
@@ -59,6 +68,9 @@ public class AutoPath extends LinearOpMode {
             shoot(),
             shoot(),
             shoot(),
+            // One extra feed for a slow game piece.
+            waitMs(EXTRA_SHOT_DELAY_MS),
+            shoot(),
             follow(follower, path2()),
             follow(follower, path3()),
             follow(follower, path4()),
@@ -82,7 +94,7 @@ public class AutoPath extends LinearOpMode {
     @Override
     public void runOpMode() {
         Scheduler.reset();
-        follower = Constants.create(hardwareMap);
+        follower = Constants.create(hardwareMap, MAX_PATH_SPEED);
         follower.setPose(start);
         follower.update();
 
