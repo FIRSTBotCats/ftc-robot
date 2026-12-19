@@ -25,12 +25,10 @@ import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
  *                    nudging. The Driver Station shows "Velocity: actual / target".
  *   Right bumper     toggle slow mode
  *   Right trigger    launcher: stop / spin, alternating
- *   A                launcher: stop / full reverse, alternating
  *   B                feed one game piece into the launcher, and turn the
  *                    agitation cam clockwise for a set time (see Feeder.java)
  *   X                loader arm: alternate positions (0.60 and 0.95)
  *   Left trigger     intake: run / stop, alternating
- *   Left bumper      intake: eject / stop, alternating
  *
  * Controls (gamepad 2, optional):
  *   D-pad up / down  launcher speed: +20 / -20 ticks per second
@@ -39,9 +37,7 @@ import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
  * (Launcher.SHOOTING_VELOCITY) each time the OpMode starts.
  *
  * Every toggle button keeps its OWN on/off memory, exactly like the Blocks
- * version, so each button does what the driver is used to. For example,
- * pressing A always alternates between "stop" and "reverse", no matter what
- * the right trigger did in between.
+ * version, so each button does what the driver is used to.
  */
 @TeleOp(name = CompetitionTeleOp.NAME, group = "Competition")
 public class CompetitionTeleOp extends LinearOpMode {
@@ -64,11 +60,10 @@ public class CompetitionTeleOp extends LinearOpMode {
         // named in the comments, including their starting values.
         boolean spinButtonOn = true;     // Blocks "RightTrigger": starts on, because the launcher spins up at start
         boolean intakeButtonOn = false;  // Blocks "LeftTrigger"
-        boolean ejectButtonOn = false;   // Blocks "LeftBumper"
-        // Blocks never gave "A" a starting value, so the FIRST press of A took
-        // the "turn off" branch and stopped the launcher. Starting this as true
-        // keeps that behavior: the first A press stops, the second reverses.
-        boolean reverseButtonOn = true;  // Blocks "A"
+        // Launcher reverse (A) and intake eject (left bumper) were removed on
+        // 2026-12-18: A got pressed by accident, and a physical blocker now
+        // keeps big balls from getting stuck in the intake. Launcher.reverse()
+        // and Intake.eject() still exist if a button is wanted again.
 
         telemetry.addLine("Ready");
         telemetry.update();
@@ -118,14 +113,6 @@ public class CompetitionTeleOp extends LinearOpMode {
                     launcher.stop();
                 }
             }
-            if (gamepad1.aWasPressed()) {
-                reverseButtonOn = !reverseButtonOn;
-                if (reverseButtonOn) {
-                    launcher.reverse();
-                } else {
-                    launcher.stop();
-                }
-            }
             // Read every "was pressed" each loop, even when Y isn't held. Each one
             // remembers a press until it's read, so skipping it would let an
             // earlier driving nudge change the speed the next time Y is held.
@@ -156,14 +143,6 @@ public class CompetitionTeleOp extends LinearOpMode {
                 intakeButtonOn = !intakeButtonOn;
                 if (intakeButtonOn) {
                     intake.intake();
-                } else {
-                    intake.stop();
-                }
-            }
-            if (gamepad1.leftBumperWasPressed()) {
-                ejectButtonOn = !ejectButtonOn;
-                if (ejectButtonOn) {
-                    intake.eject();
                 } else {
                     intake.stop();
                 }
