@@ -45,10 +45,13 @@ public class Tuning {
     }
 
     // Driving, localization, and path-following tests (Line, Curve, Hold, ...).
+    // These use SmoothStartMecanum, like real Autonomous does (Constants.create()).
+    // The Foresight tuner above keeps plain Mecanum, because it measures full-power
+    // speed and braking.
     @Tuner
     public static Procedure tests() {
         return new Tests(
-                hardwareMap -> new Mecanum(hardwareMap, Constants.drivetrainConfig),
+                hardwareMap -> new SmoothStartMecanum(hardwareMap, Constants.drivetrainConfig),
                 hardwareMap -> new TwoWheelLocalizer(hardwareMap, Constants.localizerConfig),
                 () -> new Foresight(Constants.foresightConfig));
     }
