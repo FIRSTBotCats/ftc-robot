@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 /**
  * The four mecanum wheels.
@@ -35,6 +36,8 @@ public class MecanumDrive {
     private final DcMotorEx backRightWheel;
 
     private boolean slowMode = false;
+    // The mode the wheels are in now. Changing it takes time, so only do it when needed.
+    private DcMotor.RunMode wheelMode = DcMotor.RunMode.RUN_USING_ENCODER;
 
     public MecanumDrive(HardwareMap hardwareMap) {
         frontLeftWheel = hardwareMap.get(DcMotorEx.class, FRONT_LEFT_WHEEL_NAME);
@@ -77,10 +80,46 @@ public class MecanumDrive {
         double speedDivisor = slowMode ? SLOW_MODE_DIVISOR : 1.0;
         double scale = denominator * speedDivisor;
 
+        setWheelMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        setWheelPowers(forward, strafe, turn, scale);
+    }
+
+    /**
+     * Push with a set strength, for the push guard. Ignores slow mode.
+     *
+     * drive() asks for a wheel SPEED: if something blocks the robot, the hub adds
+     * more and more power to reach that speed. push() asks for a POWER and stays
+     * there, so we control how hard we push and how much current we use.
+     */
+    public void push(double forward, double strafe, double turn) {
+        double scale = Math.max(1.0, Math.abs(forward) + Math.abs(strafe) + Math.abs(turn));
+        setWheelMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        setWheelPowers(forward, strafe, turn, scale);
+    }
+
+    private void setWheelPowers(double forward, double strafe, double turn, double scale) {
         frontLeftWheel.setPower((forward + strafe + turn) / scale);
         frontRightWheel.setPower((forward - strafe - turn) / scale);
         backLeftWheel.setPower((forward - strafe + turn) / scale);
         backRightWheel.setPower((forward + strafe - turn) / scale);
+    }
+
+    private void setWheelMode(DcMotor.RunMode mode) {
+        if (mode == wheelMode) {
+            return;
+        }
+        for (DcMotorEx wheel : new DcMotorEx[] {frontLeftWheel, frontRightWheel, backLeftWheel, backRightWheel}) {
+            wheel.setMode(mode);
+        }
+        wheelMode = mode;
+    }
+
+    /** Current (amps) of all four drive motors added together: how hard they're working. */
+    public double getTotalCurrentAmps() {
+        return frontLeftWheel.getCurrent(CurrentUnit.AMPS)
+                + frontRightWheel.getCurrent(CurrentUnit.AMPS)
+                + backLeftWheel.getCurrent(CurrentUnit.AMPS)
+                + backRightWheel.getCurrent(CurrentUnit.AMPS);
     }
 
     public void stop() {
