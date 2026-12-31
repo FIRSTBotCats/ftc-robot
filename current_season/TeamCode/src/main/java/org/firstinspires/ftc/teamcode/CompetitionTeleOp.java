@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 import org.firstinspires.ftc.teamcode.subsystems.LoaderArm;
 import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
+import org.firstinspires.ftc.teamcode.subsystems.PushGuard;
 
 /**
  * Java port of the 2026-11-15 qualifiers Blocks TeleOp.
@@ -24,6 +25,9 @@ import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
  *                    launcher speed: +20 / -20 ticks per second, instead of
  *                    nudging. The Driver Station shows "Velocity: actual / target".
  *   Right bumper     toggle slow mode
+ *   Left bumper      push guard on / off (starts OFF). When it's on and you let go
+ *                    of the sticks, the robot drives back if it gets pushed. The
+ *                    gamepad rumbles when that starts. Moving a stick takes over.
  *   Right trigger    launcher: stop / spin, alternating
  *   B                feed one game piece into the launcher, and turn the
  *                    agitation cam clockwise for a set time (see Feeder.java)
@@ -51,6 +55,7 @@ public class CompetitionTeleOp extends LinearOpMode {
     @Override
     public void runOpMode() {
         MecanumDrive drive = new MecanumDrive(hardwareMap);
+        PushGuard pushGuard = new PushGuard(hardwareMap, drive);
         Launcher launcher = new Launcher(hardwareMap);
         Intake intake = new Intake(hardwareMap);
         Feeder feeder = new Feeder(hardwareMap);
@@ -102,7 +107,14 @@ public class CompetitionTeleOp extends LinearOpMode {
             if (gamepad1.rightBumperWasPressed()) {
                 drive.toggleSlowMode();
             }
-            drive.drive(forward, strafe, turn);
+            if (gamepad1.leftBumperWasPressed()) {
+                pushGuard.toggle();
+            }
+            // Drives normally, unless the guard is on and we're being pushed.
+            pushGuard.drive(forward, strafe, turn);
+            if (pushGuard.pushJustStarted()) {
+                gamepad1.rumble(200);
+            }
 
             // ---- Launcher ----
             if (gamepad1.rightTriggerWasPressed()) {
@@ -150,6 +162,7 @@ public class CompetitionTeleOp extends LinearOpMode {
 
             // ---- Driver Station display ----
             drive.addTelemetry(telemetry);
+            pushGuard.addTelemetry(telemetry);
             launcher.addTelemetry(telemetry);
             feeder.addTelemetry(telemetry);
             intake.addTelemetry(telemetry);

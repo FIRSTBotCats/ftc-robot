@@ -30,8 +30,11 @@ current_season/
 │   ├── CompetitionTeleOp.java     driver controls: which button does what
 │   ├── CompetitionAuto.java       autonomous routine
 │   ├── OdometryPodTest.java       checks the odometry pods and IMU wiring
+│   ├── PushGuardTest.java         tests and tunes the push guard, step by step
 │   ├── subsystems/                one class per mechanism on the robot
 │   │   ├── MecanumDrive.java      the four drive wheels
+│   │   ├── PushGuard.java         drives back to its spot if another robot pushes us
+│   │   ├── PushGuardLogic.java    the push guard's decisions and tuning numbers
 │   │   ├── Launcher.java          the flywheel ("Launcher Motor")
 │   │   ├── Feeder.java            the "Middle Stage" servo that feeds the launcher
 │   │   ├── Intake.java            the intake motor
